@@ -1,0 +1,21 @@
+<section id="informal" class="alt" data-transition="fade">
+<p class="eyebrow">MARCO APLICATIVO · PRESENTA: WALDO</p>
+<h2>Descripción informal: componentes y variables</h2>
+<div class="row" style="align-items:center;gap:24px">
+<div class="card rise" style="--i:0;width:360px"><h3>Usuario</h3><p class="small">Abogado o litigante con un memorial</p><p class="var">TEL · tiempo entre llegadas</p><p class="var">TLL · tiempo de llegada</p><p class="var">OBS · observado o admitido</p></div>
+<x-shape kind="arrow-right" class="rise" style="--i:1;width:64px;height:34px;background:#C8962E"></x-shape>
+<div class="card rise" style="--i:2;width:360px"><h3>Fila de espera</h3><p class="small">Única, disciplina FIFO</p><p class="var">TE · tiempo de espera</p><p class="var">L · longitud de la cola</p></div>
+<x-shape kind="arrow-right" class="rise" style="--i:3;width:64px;height:34px;background:#C8962E"></x-shape>
+<div class="card navy rise" style="--i:4;width:400px"><h3>Ventanilla</h3><p class="small" style="color:#C3CDDD">c funcionarios: revisión y registro</p><p class="var" style="color:#F4F1E9">TR · tiempo de revisión</p><p class="var" style="color:#F4F1E9">TRG · tiempo de registro</p><p class="var" style="color:#F4F1E9">p · proporción observada</p><p class="var" style="color:#F4F1E9">IA / FA · inicio y fin</p></div>
+<div class="col rise" style="--i:5;width:280px;gap:20px">
+<div class="card gold" style="padding:18px 22px"><p class="small" style="color:#1C2433"><b>Admitido:</b> se registra y sale</p></div>
+<div class="card" style="padding:18px 22px"><p class="small" style="color:#1C2433"><b>Observado:</b> sale sin registrarse</p></div>
+</div>
+</div>
+<div class="card rise" style="--i:6;margin-top:36px;flex-direction:row;align-items:center;gap:32px">
+<p class="tag" style="width:190px">PARÁMETROS</p>
+<p class="txt"><b>c</b> = 2, 3 y 4 ventanillas · <b>T</b> = 480 min (8:00 a 16:00) · <b>N</b> = 30 réplicas por escenario</p>
+</div>
+<div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
+<aside>Waldo (1 min): «El sistema tiene tres componentes. El usuario, abogado o litigante, llega con su memorial; sus variables son el tiempo entre llegadas, el tiempo de llegada y si el memorial queda observado. La fila es única y se atiende en orden de llegada; medimos el tiempo de espera y la longitud de la cola. En la ventanilla, c funcionarios revisan los requisitos y, si el memorial es admitido, lo registran; si queda observado, el usuario sale sin registrarse. Los parámetros son el número de ventanillas (2, 3 y 4), la jornada de 480 minutos y 30 réplicas por escenario.»</aside>
+</section>

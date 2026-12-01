@@ -1,0 +1,17 @@
+<section id="software" class="alt" data-transition="fade">
+<p class="eyebrow">MARCO APLICATIVO · PRESENTA: LUIS</p>
+<h2 style="margin-bottom:12px">Software: la estructura de ProModel en Python</h2>
+<p class="lead rise" style="--i:0;margin-bottom:28px">Motor de eventos discretos SimPy · generadores propios, sin <i>random</i> ni <i>numpy.random</i></p>
+<table class="rise" style="--i:1;font-size:25px">
+<tr class="head"><th style="width:25%">Elemento de ProModel</th><th style="width:19%">Módulo</th><th style="width:56%">Definición en el modelo</th></tr>
+<tr><td>Locaciones</td><td>locaciones.py</td><td>Fila (capacidad infinita) y Ventanilla (capacidad c, c unidades)</td></tr>
+<tr class="band"><td>Entidades</td><td>entidades.py</td><td>Usuario: llegada, inicio y fin, estado del memorial, ventanilla</td></tr>
+<tr><td>Arribos</td><td>arribos.py</td><td>Usuario a Fila: 1 por arribo, primera vez 0, inf, e(2,5) min</td></tr>
+<tr class="band"><td>Proceso y enrutamiento</td><td>proceso.py</td><td>Fila → primera disponible; WAIT revisión, WAIT registro si es admitido → EXIT</td></tr>
+<tr><td>Opciones de simulación</td><td>simulacion.py</td><td>480 min de arribos, 30 réplicas, semilla 1000 + 7·r</td></tr>
+<tr class="band"><td>Generadores</td><td>generadores.py</td><td>Congruencial mixto, exponencial, triangular, Erlang y beta</td></tr>
+<tr><td>Output Viewer</td><td>reportes.py</td><td>Locaciones y entidades en consola y en Excel</td></tr>
+</table>
+<div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
+<aside>Luis (45 s): «Programamos el modelo en Python con los mismos elementos de construcción de ProModel: cada elemento es un módulo. Locaciones define la fila y las ventanillas; entidades, el usuario y sus atributos; arribos, la tabla con frecuencia exponencial de 2,5 minutos; y proceso, la operación en la ventanilla con sus WAIT y el enrutamiento hasta EXIT. El motor de eventos discretos es SimPy, y los números aleatorios salen de nuestros propios generadores. Usamos las mismas semillas en todos los escenarios, así que todos reciben exactamente los mismos usuarios.»</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="variables">
+<p class="eyebrow">MARCO TEÓRICO · PRESENTA: REUZ</p>
+<h2>Variables aleatorias</h2>
+<div class="row" style="align-items:stretch">
+<div class="card grow rise" style="--i:0"><p class="tag">1 · NÚMEROS PSEUDOALEATORIOS</p><p class="formula">X(n+1) = (a·X(n) + c) mod m</p><p class="formula" style="font-size:32px">R = X / m</p><p class="small">Congruencial lineal mixto. Periodo máximo si c es primo relativo a m y a = 1 + 4k (Banks et al., 2010).</p></div>
+<div class="card grow rise" style="--i:1"><p class="tag">2 · TRANSFORMADA INVERSA</p><p class="formula">F(x) = R → x = F⁻¹(R)</p><p class="formula" style="font-size:32px">Exponencial: x = −β · ln(1 − R)</p><p class="small">Se usa cuando la función acumulada tiene inversa sencilla (Azarang y García, 1996).</p></div>
+<div class="card grow rise" style="--i:2"><p class="tag">3 · MÉTODO DE ERLANG</p><p class="formula">x = −θ · ln(R₁ · R₂ · … · Rₖ)</p><p class="formula" style="font-size:32px">Beta = Gₐ / (Gₐ + G_b)</p><p class="small">Para la Erlang, cuya inversa es complicada (Coss Bu, 1994).</p></div>
+</div>
+<p class="tag rise" style="--i:3;margin-top:36px;margin-bottom:14px">DISTRIBUCIONES Y SU USO (GARCÍA Y ORTEGA, 2006)</p>
+<div class="row rise" style="--i:4;gap:20px">
+<div class="card grow" style="padding:18px 24px"><h3 style="font-size:32px">Exponencial</h3><p class="small">Tiempo entre llegadas</p></div>
+<div class="card grow" style="padding:18px 24px"><h3 style="font-size:32px">Erlang / gamma</h3><p class="small">Tiempo de servicio</p></div>
+<div class="card grow" style="padding:18px 24px"><h3 style="font-size:32px">Triangular</h3><p class="small">Primera aproximación sin datos</p></div>
+<div class="card grow" style="padding:18px 24px"><h3 style="font-size:32px">Beta</h3><p class="small">Proporciones entre 0 y 1</p></div>
+</div>
+<div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
+<aside>Reuz (30 s): «Para simular el azar seguimos tres pasos. Primero, el método congruencial lineal mixto genera números R uniformes entre 0 y 1. Segundo, la transformada inversa convierte R en la variable que necesitamos, por ejemplo una exponencial. Tercero, para la Erlang usamos el método del producto, y con dos Erlang obtenemos una beta. Cada distribución tiene un uso: exponencial para las llegadas, Erlang para el servicio, triangular cuando no hay datos y beta para proporciones.» Pasar la palabra a Waldo.</aside>
+</section>

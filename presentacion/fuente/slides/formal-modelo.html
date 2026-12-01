@@ -1,0 +1,19 @@
+<section id="formal-modelo">
+<p class="eyebrow">MARCO APLICATIVO · PRESENTA: DILAN</p>
+<h2>Descripción formal: ecuaciones del modelo</h2>
+<div class="row grow" style="align-items:center;gap:16px">
+<div class="col rise" style="--i:0;width:420px;gap:24px">
+<div class="card"><p class="tag">ENTRADAS</p><p class="var">TEL ~ Exponencial (2,5)</p><p class="var">TR ~ Triangular (1, 2, 4)</p><p class="var">TRG ~ Erlang (3; 1)</p><p class="var">p ~ Beta (2, 8)</p></div>
+<div class="card"><p class="tag">PARÁMETROS</p><p class="var">c = 2, 3, 4 · T = 480 min · N = 30</p></div>
+</div>
+<x-shape kind="arrow-right" class="rise" style="--i:1;width:56px;height:30px;background:#C8962E"></x-shape>
+<div class="col rise" style="--i:2;width:620px;gap:20px">
+<div class="card navy"><p class="tag">VARIABLES INTERNAS · MODELO M/G/c</p><p class="eq">TLL(i) = TLL(i−1) + TEL(i)</p><p class="eq">TS(i) = TR(i) + TRG(i) · [1 − OBS(i)]</p><p class="eq">IA(i) = máx{ TLL(i), mín Libre(j) }</p><p class="eq">FA(i) = IA(i) + TS(i)</p></div>
+<div class="card gold" style="flex-direction:row;align-items:center;gap:24px"><p class="tag" style="width:150px">ESTADO</p><p class="formula" style="font-size:32px">TE(i) = IA(i) − TLL(i)</p></div>
+</div>
+<x-shape kind="arrow-right" class="rise" style="--i:3;width:56px;height:30px;background:#C8962E"></x-shape>
+<div class="card rise" style="--i:4;width:440px"><p class="tag">SALIDAS</p><p class="eqd">Wq = Σ TE(i) / n</p><p class="eqd">Lq = Σ TE(i) / T_cierre</p><p class="eqd">U = Σ TS(i) / (c · T_cierre)</p><p class="small">y espera máxima, admitidos y observados</p></div>
+</div>
+<div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
+<aside>Dilan (1 min): «Las entradas y los parámetros alimentan el modelo M/G/c. Las variables internas son la hora de llegada, que acumula los tiempos entre llegadas; el tiempo de servicio, que es la revisión más el registro solo si el memorial es admitido; el inicio de la atención, que es el máximo entre la llegada y la ventanilla que antes se libera; y el fin de la atención. La variable de estado es la espera de cada usuario: inicio menos llegada. Con ella calculamos las salidas: la espera media, la longitud media de la cola y la utilización de las ventanillas.» Pasar la palabra a Luis.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="reglas" class="alt">
+<p class="eyebrow">MARCO APLICATIVO · PRESENTA: WALDO</p>
+<h2>Descripción informal: reglas de interacción</h2>
+<div class="rules">
+<div class="card rule rise" style="--i:0"><p class="rn">R1</p><p class="small">Llegadas exponenciales con media de 2,5 min.</p></div>
+<div class="card rule rise" style="--i:1"><p class="rn">R2</p><p class="small">La llegada acumula los tiempos; después de 480 min nadie entra.</p></div>
+<div class="card rule rise" style="--i:2"><p class="rn">R3</p><p class="small">Atiende la primera ventanilla que quede libre (FIFO).</p></div>
+<div class="card rule rise" style="--i:3"><p class="rn">R4</p><p class="small">Revisión de requisitos: triangular (1, 2, 4) min.</p></div>
+<div class="card rule rise" style="--i:4"><p class="rn">R5</p><p class="small">Observado si R &lt; p del día: sale sin registrarse.</p></div>
+<div class="card rule rise" style="--i:5"><p class="rn">R6</p><p class="small">Admitido: registro con Erlang (k = 3, θ = 1).</p></div>
+<div class="card rule rise" style="--i:6"><p class="rn">R7</p><p class="small">Fin de atención = inicio + revisión (+ registro).</p></div>
+<div class="card rule rise" style="--i:7"><p class="rn">R8</p><p class="small">Espera = inicio de la atención − llegada.</p></div>
+<div class="card rule rise" style="--i:8"><p class="rn">R9</p><p class="small">Al cierre: espera media y máxima, cola y utilización.</p></div>
+</div>
+<div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
+<aside>Waldo (1 min): recorrer las nueve reglas en tres grupos. Llegadas: R1 y R2, llegadas exponenciales cada 2,5 minutos en promedio y nadie entra después de las 16:00, aunque se atiende a quienes ya están en la fila. Atención: R3 a R6, primera ventanilla libre, revisión triangular, el memorial queda observado con probabilidad p (que cambia cada día con una beta) y, si es admitido, se registra con una Erlang. Resultados: R7 a R9, fin de la atención, espera de cada usuario e indicadores de la jornada. Pasar la palabra a Dilan.</aside>
+</section>

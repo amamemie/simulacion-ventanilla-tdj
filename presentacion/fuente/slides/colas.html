@@ -1,0 +1,19 @@
+<section id="colas">
+<p class="eyebrow">MARCO TEÓRICO · PRESENTA: REUZ</p>
+<h2>Área y aspectos del sistema</h2>
+<div class="card rise" style="--i:0;flex-direction:row;align-items:center;gap:32px">
+<p class="tag" style="width:150px">ÁREA</p>
+<p class="txt">La Plataforma de Atención al Público del TDJ La Paz (Ley 025, arts. 107 y 111) recibe memoriales, recursos y demandas, y los distribuye a salas y juzgados.</p>
+</div>
+<div class="row" style="margin-top:32px">
+<div class="card grow rise" style="--i:1;flex-direction:row;align-items:center;gap:28px"><p class="big" style="font-size:96px;width:80px">M</p><p class="txt">Llegadas de Poisson: tiempos entre llegadas exponenciales</p></div>
+<div class="card grow rise" style="--i:2;flex-direction:row;align-items:center;gap:28px"><p class="big" style="font-size:96px;width:80px">G</p><p class="txt">Tiempo de servicio con distribución general</p></div>
+<div class="card grow rise" style="--i:3;flex-direction:row;align-items:center;gap:28px"><p class="big" style="font-size:96px;width:80px">c</p><p class="txt">Funcionarios en paralelo, disciplina FIFO</p></div>
+</div>
+<div class="row" style="margin-top:32px">
+<div class="card navy grow rise" style="--i:4"><p class="tag">UTILIZACIÓN</p><p class="formula">ρ = λ / (c · μ) &lt; 1</p></div>
+<div class="card navy grow rise" style="--i:5"><p class="tag">ESPERA EN COLA M/M/c (ERLANG C)</p><p class="formula">Wq = [aᶜ / (c! · (1 − ρ))] · P₀ / (c·μ − λ)</p></div>
+</div>
+<div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
+<aside>Reuz (30 s): «Con la notación de Kendall, la ventanilla es un sistema M/G/c: las llegadas son de Poisson, el servicio tiene una distribución general porque suma revisión y registro, y hay c funcionarios en paralelo atendiendo en orden de llegada. El sistema es estable si la utilización ρ es menor a uno. La fórmula de Erlang C da la espera teórica de un M/M/c, y la usamos para validar el programa.»</aside>
+</section>

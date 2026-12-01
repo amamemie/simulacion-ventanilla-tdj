@@ -1,0 +1,17 @@
+<section id="formal-entradas" data-transition="fade">
+<p class="eyebrow">MARCO APLICATIVO · PRESENTA: DILAN</p>
+<h2>Descripción formal: variables de entrada</h2>
+<div class="card navy rise" style="--i:0;flex-direction:row;align-items:center;justify-content:space-between;gap:32px">
+<p class="formula" style="font-size:34px">X(n+1) = (1 664 525 · X(n) + 1 013 904 223) mod 2³²,   R = X(n+1) / 2³²</p>
+<p class="small" style="color:#C3CDDD;width:420px">a = 1 + 4·416 131 y c impar: periodo máximo</p>
+</div>
+<table class="rise" style="--i:1;margin-top:32px;font-size:26px">
+<tr class="head"><th style="width:24%">Variable</th><th style="width:21%">Distribución</th><th style="width:19%">Método</th><th style="width:36%">Ecuación</th></tr>
+<tr><td><b>TEL</b> · entre llegadas</td><td>Exponencial (2,5 min)</td><td>Transformada inversa</td><td>TEL = −2,5 · ln(1 − R)</td></tr>
+<tr class="band"><td><b>TR</b> · revisión</td><td>Triangular (1, 2, 4)</td><td>Transformada inversa</td><td>1 + √(3R) si R &lt; 1/3; 4 − √(6(1 − R)) si no</td></tr>
+<tr><td><b>TRG</b> · registro</td><td>Erlang (k = 3, θ = 1)</td><td>Método de Erlang</td><td>TRG = −ln(R₁ · R₂ · R₃)</td></tr>
+<tr class="band"><td><b>p</b> · proporción observada</td><td>Beta (2, 8), una vez por día</td><td>Cociente de Erlang</td><td>p = G₂ / (G₂ + G₈)</td></tr>
+</table>
+<div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
+<aside>Dilan (1 min): «En la descripción formal, todo parte del generador congruencial lineal mixto con a = 1 664 525, c = 1 013 904 223 y m = 2 elevado a 32; estos valores cumplen las condiciones de periodo máximo. Con cada R generamos las cuatro variables de entrada: el tiempo entre llegadas, exponencial de media 2,5 minutos, por transformada inversa; la revisión, triangular 1, 2, 4, también por transformada inversa; el registro, Erlang con k = 3, por el método del producto; y la proporción de memoriales observados, una beta 2, 8 que se genera una vez por día como cociente de dos Erlang.»</aside>
+</section>

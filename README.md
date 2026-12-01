@@ -119,6 +119,7 @@ simulacion/
 ├── datos_campo_plantilla.csv # Plantilla para la observación de campo
 ├── datos_campo_FICTICIO.csv  # Datos inventados solo para probar la interfaz
 ├── resultados/               # Excel, gráficos, GIF y capturas de pantalla
+├── presentacion/             # Diapositivas de la exposición (PDF, HTML y fuentes)
 ├── informe/                  # Informe final (.docx y .pdf)
 │   └── versiones_anteriores/ # Borradores previos del informe
 └── material_clase/           # PDFs de la asignatura usados como referencia

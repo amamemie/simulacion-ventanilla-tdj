@@ -1,0 +1,22 @@
+<section id="validacion" class="alt" data-transition="fade">
+<p class="eyebrow">MARCO APLICATIVO · PRUEBAS · PRESENTA: LUIS</p>
+<h2>Pruebas: el modelo reproduce la teoría de colas</h2>
+<div class="row" style="gap:40px;align-items:stretch">
+<div class="card grow rise" style="--i:0"><p class="tag">PRENSA M/M/1 · e(5), e(4), 100 DÍAS</p>
+<table style="font-size:25px"><tr class="head"><th style="width:46%">Indicador</th><th>Teórico</th><th>Modelo</th><th>Error</th></tr>
+<tr><td>Cola media Lq</td><td>3,20</td><td>3,30</td><td>3,0 %</td></tr>
+<tr class="band"><td>Espera Wq (min)</td><td>16,00</td><td>16,45</td><td>2,8 %</td></tr>
+<tr><td>Utilización</td><td>80,0 %</td><td>80,9 %</td><td>1,1 %</td></tr></table></div>
+<div class="card grow rise" style="--i:1"><p class="tag">VENTANILLA M/M/3 · ERLANG C, 100 JORNADAS</p>
+<table style="font-size:25px"><tr class="head"><th style="width:46%">Indicador</th><th>Teórico</th><th>Modelo</th><th>Error</th></tr>
+<tr><td>Espera Wq (min)</td><td>6,47</td><td>5,98</td><td>7,7 %</td></tr>
+<tr class="band"><td>Cola media Lq</td><td>2,59</td><td>2,35</td><td>9,2 %</td></tr>
+<tr><td>Utilización</td><td>80,0 %</td><td>78,3 %</td><td>2,1 %</td></tr></table></div>
+</div>
+<div class="card navy rise" style="--i:2;margin-top:36px;flex-direction:row;align-items:center;gap:28px">
+<x-icon name="CheckCircle" style="color:#E0B355;width:64px;height:64px"></x-icon>
+<p style="font-size:32px;color:#F4F1E9">Error relativo = |Teórico − Modelo| / Teórico × 100. Los 6 indicadores dan <b>menos del 10 %</b>: el modelo se <b>acepta</b>.</p>
+</div>
+<div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
+<aside>Luis (45 s): «Para verificar el programa hicimos dos pruebas con el error relativo. La primera reproduce el ejemplo clásico de la prensa M/M/1, con llegadas cada 5 minutos y servicio de 4, durante 100 días; los errores van de 1,1 % a 3 %. La segunda configura nuestra ventanilla como M/M/3 y la compara con la fórmula de Erlang C; los errores van de 2,1 % a 9,2 %. Todos están por debajo del 10 %, así que el modelo se acepta.»</aside>
+</section>

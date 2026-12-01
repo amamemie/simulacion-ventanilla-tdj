@@ -106,8 +106,7 @@ body > section { width: 1920px; height: 1080px; overflow: hidden; position: rela
 aside { display: none; }
 x-shape, x-icon { display: block; flex: none; }
 x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
-x-icon[name="CheckCircle"] { border-radius: 50%; background: currentColor; clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
-ol.obj li { margin-left: 0; }
+x-icon[name="CheckCircle"] { border-radius: 50%; background: currentColor; }
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
   html, body { background: none; padding: 0; gap: 0; display: block; }
@@ -140,11 +139,12 @@ ol.obj li { margin-left: 0; }
 <div class="row grow" style="align-items:stretch">
 <div class="card grow rise" style="--i:0"><p class="big">01</p><h3>Marco referencial</h3><p class="txt">Problema, formulación y objetivos</p><p class="tag" style="margin-top:auto">CHEMA · 1 MIN</p></div>
 <div class="card grow rise" style="--i:1"><p class="big">02</p><h3>Marco teórico</h3><p class="txt">Mapa conceptual, área, teoría de colas y variables aleatorias</p><p class="tag" style="margin-top:auto">REUZ · 1,5 MIN</p></div>
-<div class="card navy grow rise" style="--i:2"><p class="big" style="color:#F4F1E9">03</p><h3>Marco aplicativo</h3><p class="txt">Descripción informal y formal, software y pruebas</p><p class="tag" style="margin-top:auto">WALDO · DILAN · LUIS · 8 MIN</p></div>
+<div class="card navy grow rise" style="--i:2"><p class="big" style="color:#F4F1E9">03</p><h3>Marco aplicativo</h3><p class="txt">Descripción informal y formal, software y pruebas</p><p class="tag" style="margin-top:auto">WALDO · DILAN · LUIS · REUZ · CHEMA · 8 MIN</p></div>
 <div class="card grow rise" style="--i:3"><p class="big">04</p><h3>Conclusiones y recomendaciones</h3><p class="txt">Resultados y próximos pasos</p><p class="tag" style="margin-top:auto">CHEMA · 0,5 MIN</p></div>
 </div>
+<p class="small rise" style="--i:4;margin-top:28px"><b>Reparto:</b> Chema 2¼ min · Reuz 2¼ min · Waldo 2 min · Dilan 2 min · Luis 2½ min</p>
 <div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
-<aside>Chema (10 s): «La presentación tiene cuatro partes. Yo presento el marco referencial y las conclusiones; Reuz, el marco teórico; Waldo, Dilan y Luis, el marco aplicativo, que es la parte principal.»</aside>
+<aside>Chema (10 s): «La presentación tiene cuatro partes. Yo presento el marco referencial y las conclusiones; Reuz, el marco teórico; el marco aplicativo, que es la parte principal, lo presentan Waldo, Dilan y Luis; después Reuz presenta la validación con la teoría de colas y yo la prueba con el sistema real.»</aside>
 </section>
 
 <section id="problema">
@@ -410,11 +410,11 @@ ol.obj li { margin-left: 0; }
 </div>
 </div>
 <div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
-<aside>Luis (30 s): «En los gráficos se ve el salto: de 2 a 3 ventanillas la espera cae de golpe, y de 3 a 4 casi no cambia, mientras la utilización sigue bajando. El intervalo de confianza con dos ventanillas es amplio porque, con una utilización tan alta, la espera depende mucho de la demanda de cada día.»</aside>
+<aside>Luis (30 s): «En los gráficos se ve el salto: de 2 a 3 ventanillas la espera cae de golpe, y de 3 a 4 casi no cambia, mientras la utilización sigue bajando. El intervalo de confianza con dos ventanillas es amplio porque, con una utilización tan alta, la espera depende mucho de la demanda de cada día.» Pasar la palabra a Reuz para las pruebas.</aside>
 </section>
 
 <section id="validacion" class="alt" data-transition="fade">
-<p class="eyebrow">MARCO APLICATIVO · PRUEBAS · PRESENTA: LUIS</p>
+<p class="eyebrow">MARCO APLICATIVO · PRUEBAS · PRESENTA: REUZ</p>
 <h2>Pruebas: el modelo reproduce la teoría de colas</h2>
 <div class="row" style="gap:40px;align-items:stretch">
 <div class="card grow rise" style="--i:0"><p class="tag">PRENSA M/M/1 · e(5), e(4), 100 DÍAS</p>
@@ -433,11 +433,11 @@ ol.obj li { margin-left: 0; }
 <p style="font-size:32px;color:#F4F1E9">Error relativo = |Teórico − Modelo| / Teórico × 100. Los 6 indicadores dan <b>menos del 10 %</b>: el modelo se <b>acepta</b>.</p>
 </div>
 <div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
-<aside>Luis (45 s): «Para verificar el programa hicimos dos pruebas con el error relativo. La primera reproduce el ejemplo clásico de la prensa M/M/1, con llegadas cada 5 minutos y servicio de 4, durante 100 días; los errores van de 1,1 % a 3 %. La segunda configura nuestra ventanilla como M/M/3 y la compara con la fórmula de Erlang C; los errores van de 2,1 % a 9,2 %. Todos están por debajo del 10 %, así que el modelo se acepta.»</aside>
+<aside>Reuz (45 s): «Para verificar el programa usamos la teoría de colas que vimos en el marco teórico, con dos pruebas basadas en el error relativo. La primera reproduce el ejemplo clásico de la prensa M/M/1, con llegadas cada 5 minutos y servicio de 4, durante 100 días; los errores van de 1,1 % a 3 %. La segunda configura nuestra ventanilla como M/M/3 y la compara con la fórmula de Erlang C; los errores van de 2,1 % a 9,2 %. Todos están por debajo del 10 %, así que el modelo se acepta.» Pasar la palabra a Chema.</aside>
 </section>
 
 <section id="prueba-real" class="alt">
-<p class="eyebrow">MARCO APLICATIVO · PRUEBAS · PRESENTA: LUIS</p>
+<p class="eyebrow">MARCO APLICATIVO · PRUEBAS · PRESENTA: CHEMA</p>
 <h2>Prueba con el sistema real</h2>
 <div class="row grow" style="gap:48px;align-items:flex-start">
 <div class="col rise" style="--i:0;width:760px;gap:16px">
@@ -453,7 +453,7 @@ ol.obj li { margin-left: 0; }
 </div>
 </div>
 <div class="foot"><p class="foot-l">Simulación de Sistemas INF-391 · UMSA</p><p class="foot-r"></p></div>
-<aside>Luis (45 s): «La prueba definitiva es comparar con la ventanilla real, como comparar los panes que produce una panadería con los que da la simulación. El procedimiento tiene cuatro pasos y el programa lo automatiza: carga un archivo con las observaciones, calcula el error relativo de cada indicador y propone ajustes. Todavía no hicimos la observación de campo; para comprobar que el procedimiento funciona usamos datos de prueba ficticios, y aclaro que no son datos de la ventanilla. Con ellos, la espera supera el 10 % porque incluyen refrigerios y horas pico que el modelo no tiene, y eso indica qué habría que ajustar.» Pasar la palabra a Chema.</aside>
+<aside>Chema (45 s): «La prueba definitiva es comparar con la ventanilla real, como comparar los panes que produce una panadería con los que da la simulación. El procedimiento tiene cuatro pasos y el programa lo automatiza: carga un archivo con las observaciones, calcula el error relativo de cada indicador y propone ajustes. Todavía no hicimos la observación de campo; para comprobar que el procedimiento funciona usamos datos de prueba ficticios, y aclaro que no son datos de la ventanilla. Con ellos, la espera supera el 10 % porque incluyen refrigerios y horas pico que el modelo no tiene, y eso indica qué habría que ajustar.» Seguir con las conclusiones.</aside>
 </section>
 
 <section id="conclusiones" data-transition="fade">

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de estudio · Simulación de la ventanilla de recepción de memoriales</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+:root { --navy: #1B2A47; --gold: #B8862A; --ink: #1d2128; --muted: #5b6270; --line: #d9dce2; --soft: #f4f1e9; --code: #f6f7f9; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10.3pt; line-height: 1.5; color: var(--ink); margin: 0; }
+h1, h2, h3 { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; color: var(--navy); line-height: 1.2; }
+h1 { font-size: 23pt; margin: 0 0 4pt; }
+h2 { font-size: 15pt; margin: 0 0 6pt; padding-top: 2pt; border-bottom: 2px solid var(--gold); padding-bottom: 4pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 7pt; padding-left: 16pt; }
+li { margin-bottom: 2.5pt; }
+.eyebrow { font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 4pt; }
+.lead { font-size: 11pt; color: var(--muted); margin-bottom: 12pt; }
+section { break-before: auto; }
+section.page { break-before: page; }
+h2, h3, .who, .eyebrow, .file { break-after: avoid; }
+section.first { break-before: auto; }
+.who { display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--navy); color: #fff; padding: 2pt 7pt; border-radius: 3pt; margin-bottom: 6pt; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 9pt; font-size: 9.4pt; break-inside: avoid; }
+th { text-align: left; background: var(--navy); color: #fff; font-weight: 600; padding: 4pt 6pt; }
+td { padding: 4pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #fafbfc; }
+.box { background: var(--soft); border-left: 3px solid var(--gold); padding: 7pt 10pt; margin: 6pt 0 9pt; break-inside: avoid; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.box b.t { display: block; font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 3pt; }
+.q { margin: 0 0 6pt; break-inside: avoid; }
+.q b { color: var(--navy); }
+code { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: 8.6pt; background: var(--code); padding: 0 2pt; border-radius: 2pt; }
+pre { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: 8.2pt; line-height: 1.42; background: var(--code); border: 1px solid var(--line); border-radius: 4pt; padding: 7pt 9pt; margin: 4pt 0 8pt; white-space: pre-wrap; break-inside: avoid; }
+pre .c { color: #6a7385; }
+.file { font-size: 8pt; color: var(--muted); margin: 8pt 0 0; font-weight: 600; }
+.formula { font-family: "Source Serif 4", Georgia, serif; font-size: 11pt; text-align: center; margin: 5pt 0 7pt; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+.flow { display: flex; align-items: stretch; gap: 0; margin: 6pt 0 10pt; break-inside: avoid; }
+.flow div { flex: 1; background: var(--navy); color: #fff; font-size: 8.4pt; padding: 6pt; text-align: center; position: relative; margin-right: 10pt; border-radius: 3pt; }
+.flow div:last-child { margin-right: 0; }
+.flow div::after { content: "→"; position: absolute; right: -10pt; top: 50%; transform: translateY(-50%); color: var(--navy); font-weight: 700; width: 10pt; text-align: center; }
+.flow div:last-child::after { content: none; }
+.flow small { display: block; color: #c9cfdb; font-size: 7.6pt; margin-top: 2pt; }
+.keep { break-inside: avoid; }
+.muted { color: var(--muted); font-size: 9pt; }
+.key { font-weight: 700; color: var(--navy); }
+</style>
+</head>
+<body>
+
+<section class="first">
+<p class="eyebrow">Simulación de Sistemas · INF-391 · UMSA · Grupo 18</p>
+<h1>Guía de estudio para la exposición final</h1>
+<p class="lead">Simulación de la ventanilla de recepción de memoriales de la Plataforma de Atención al Público del Tribunal Departamental de Justicia de La Paz. Para que cada integrante repase su parte, entienda las de los demás y pueda responder preguntas sobre el código.</p>
+
+<h3>Reparto de la exposición (11 minutos)</h3>
+<table>
+<tr><th style="width:44%">Sección</th><th style="width:16%">Presenta</th><th style="width:14%">Tiempo</th><th>Diapositivas</th></tr>
+<tr><td>Portada, índice y marco referencial</td><td>Chema</td><td>~1¼ min</td><td>1–5</td></tr>
+<tr><td>Marco teórico (mapa conceptual, colas, variables aleatorias)</td><td>Reuz</td><td>1½ min</td><td>6–8</td></tr>
+<tr><td>Descripción informal</td><td>Waldo</td><td>~2 min</td><td>9–10</td></tr>
+<tr><td>Descripción formal</td><td>Dilan</td><td>~2 min</td><td>11–12</td></tr>
+<tr><td>Software: estructura, interfaz, resultados y gráficos</td><td>Luis</td><td>~2½ min</td><td>13–16</td></tr>
+<tr><td>Pruebas: validación con la teoría de colas</td><td>Reuz</td><td>~45 s</td><td>17</td></tr>
+<tr><td>Pruebas: comparación con el sistema real</td><td>Chema</td><td>~45 s</td><td>18</td></tr>
+<tr><td>Conclusiones y recomendaciones</td><td>Chema</td><td>½ min</td><td>19–20</td></tr>
+</table>
+
+<h3>Lo que todos deben saber</h3>
+<div class="box">
+<ol style="margin-bottom:0">
+<li><b>La pregunta:</b> ¿cuántos funcionarios necesita la ventanilla para reducir la espera de los usuarios?</li>
+<li><b>El sistema</b> es una cola <b>M/G/c</b>: llegadas de Poisson, servicio general (revisión + registro) y c ventanillas en paralelo con una sola fila FIFO.</li>
+<li><b>Las cuatro variables aleatorias:</b> llegadas exponenciales (media 2,5 min), revisión triangular (1, 2, 4), registro Erlang (k = 3, θ = 1) y proporción de observados beta (2, 8).</li>
+<li><b>Los números aleatorios</b> salen de un <b>congruencial lineal mixto programado por nosotros</b>; las variables se obtienen por <b>transformada inversa</b> y por el <b>método de Erlang</b>.</li>
+<li><b>El resultado:</b> con 3 ventanillas la espera media baja de <b>17,8 a 1,2 min</b>; una cuarta no se justifica (0,2 min y 49 % de utilización).</li>
+<li><b>La validación:</b> frente a la teoría de colas, todos los errores relativos quedaron <b>por debajo del 10 %</b> (de 1,1 % a 9,2 %).</li>
+<li><b>Los parámetros son supuestos:</b> la observación de campo todavía está pendiente. Decirlo con honestidad si lo preguntan.</li>
+</ol>
+</div>
+
+<h3>Cómo usar esta guía</h3>
+<p>Las secciones 1 a 7 resumen cada parte de la exposición en el mismo orden de las diapositivas. Las secciones 8 y 9 explican el código y muestran exactamente dónde están las variables aleatorias. La sección 10 reúne preguntas que el docente podría hacer a cualquiera del grupo.</p>
+</section>
+
+<section>
+<p class="eyebrow">Diapositivas 3 a 5</p>
+<h2>1. Marco referencial</h2>
+<span class="who">Chema · 1 min</span>
+
+<h3>Planteamiento del problema</h3>
+<p>La justicia es lenta en todos los niveles, y la ventanilla de memoriales es un punto de congestión:</p>
+<table>
+<tr><th style="width:22%">Nivel</th><th style="width:30%">Dato</th><th>Fuente</th></tr>
+<tr><td>Mundo</td><td>68 % de 143 países retrocedió en estado de derecho</td><td>World Justice Project, 2025</td></tr>
+<tr><td>América Latina</td><td>13 países en el primer Índice de Congestión Judicial</td><td>CEJA, 2025</td></tr>
+<tr><td>Bolivia</td><td>Puesto 131 de 143 en estado de derecho</td><td>World Justice Project, 2025</td></tr>
+<tr><td>La Paz</td><td>262 613 causas y trámites resueltos en 2017</td><td>TSJ, 2018</td></tr>
+</table>
+<p>En horas pico se forman colas largas y algunos memoriales con plazo procesal corren el riesgo de presentarse tarde. <b>El número de funcionarios se decide por experiencia</b>, sin una herramienta que considere que las llegadas y la atención son aleatorias.</p>
+
+<h3>Formulación del problema</h3>
+<div class="box"><p>«¿De qué manera un modelo de simulación de sistemas dinámicos permitirá determinar el <b>número adecuado de funcionarios</b> en la ventanilla de recepción de memoriales del TDJ La Paz, para <b>reducir el tiempo de espera</b> de los usuarios?»</p></div>
+
+<h3>Objetivos</h3>
+<p><b>General:</b> desarrollar un modelo de simulación de la ventanilla que permita determinar el número de funcionarios necesario para reducir el tiempo de espera.</p>
+<p><b>Específicos</b> (siguen las etapas de la metodología):</p>
+<ol>
+<li>Recolectar datos de llegada, revisión y registro por observación directa.</li>
+<li>Elaborar la descripción informal.</li>
+<li>Construir la descripción formal.</li>
+<li>Generar variables aleatorias (congruencial mixto, transformada inversa, método de Erlang).</li>
+<li>Desarrollar el software en Python y evaluar escenarios con 2, 3 y 4 ventanillas.</li>
+<li>Validar el modelo con el error relativo.</li>
+</ol>
+
+<div class="keep">
+<p class="eyebrow" style="margin-top:14pt">Diapositivas 6 a 8</p>
+<h2>2. Marco teórico</h2>
+<span class="who">Reuz · 1½ min</span>
+<p>El mapa conceptual tiene <b>tres ramas</b>, y todo sigue la metodología de Zeigler (descripción informal → formal → software → pruebas):</p>
+</div>
+<ul>
+<li><b>Área:</b> el Órgano Judicial, regido por la <b>Ley 025</b>; sus artículos 107 y 111 sustentan la Plataforma de Atención al Público, que recibe memoriales (peticiones escritas al juez) y los distribuye a salas y juzgados.</li>
+<li><b>Aspectos del sistema (teoría de colas):</b> llegada → cola → servicio → salida. En notación de Kendall es un <b>M/G/c</b>:
+  <b>M</b> = llegadas de Poisson (tiempos entre llegadas exponenciales), <b>G</b> = servicio con distribución general (suma revisión y registro), <b>c</b> = funcionarios en paralelo, disciplina FIFO.</li>
+<li><b>Variables aleatorias:</b> se explican en el recuadro siguiente.</li>
+</ul>
+<div class="grid2">
+<div class="box"><b class="t">Utilización</b><p class="formula" style="margin:0">ρ = λ / (c · μ) &lt; 1</p><p class="muted" style="margin:3pt 0 0">Si ρ ≥ 1 la cola crece sin límite.</p></div>
+<div class="box"><b class="t">Espera teórica M/M/c (Erlang C)</b><p class="formula" style="margin:0">W<sub>q</sub> = [a<sup>c</sup> / (c! · (1 − ρ))] · P<sub>0</sub> / (c·μ − λ)</p><p class="muted" style="margin:3pt 0 0">Se usa para validar el programa.</p></div>
+</div>
+</section>
+
+<section>
+<h3 style="margin-top:0">Variables aleatorias (Reuz, diapositiva 8)</h3>
+<p>Simular el azar tiene <b>tres pasos</b>:</p>
+<table>
+<tr><th style="width:24%">Paso</th><th style="width:38%">Fórmula</th><th>Para qué</th></tr>
+<tr><td>1 · Congruencial lineal mixto</td><td>X<sub>n+1</sub> = (a·X<sub>n</sub> + c) mod m<br>R = X<sub>n+1</sub> / m</td><td>Genera números R uniformes entre 0 y 1. Periodo máximo si c es primo relativo a m y a = 1 + 4k (Banks et al., 2010).</td></tr>
+<tr><td>2 · Transformada inversa</td><td>F(x) = R → x = F<sup>−1</sup>(R)<br>Exponencial: x = −β · ln(1 − R)</td><td>Convierte R en la variable deseada cuando la acumulada tiene inversa sencilla.</td></tr>
+<tr><td>3 · Método de Erlang</td><td>x = −θ · ln(R<sub>1</sub> · R<sub>2</sub> · … · R<sub>k</sub>)<br>Beta = G<sub>a</sub> / (G<sub>a</sub> + G<sub>b</sub>)</td><td>Para la Erlang, cuya inversa es complicada (Coss Bu, 1994). Con dos Erlang se obtiene una beta.</td></tr>
+</table>
+<p><b>Uso de cada distribución</b> (García y Ortega, 2006): exponencial para tiempos entre llegadas; Erlang o gamma para tiempos de servicio; triangular como primera aproximación cuando no hay datos; beta para proporciones entre 0 y 1.</p>
+
+<p class="eyebrow" style="break-before:page">Diapositivas 9 y 10</p>
+<h2>3. Descripción informal</h2>
+<span class="who">Waldo · 2 min</span>
+
+<h3>Componentes y variables</h3>
+<table>
+<tr><th style="width:18%">Componente</th><th style="width:30%">Qué es</th><th>Variables</th></tr>
+<tr><td>Usuario</td><td>Abogado o litigante con un memorial</td><td>TEL: tiempo entre llegadas · TLL: tiempo de llegada · OBS: observado o admitido</td></tr>
+<tr><td>Fila de espera</td><td>Única, en orden de llegada (FIFO)</td><td>TE: tiempo de espera · L: longitud de la cola</td></tr>
+<tr><td>Ventanilla</td><td>c funcionarios que revisan y registran</td><td>TR: revisión · TRG: registro · p: proporción observada · IA / FA: inicio y fin de la atención</td></tr>
+</table>
+<p><b>Admitido:</b> se registra y sale. <b>Observado:</b> sale sin registrarse.<br>
+<b>Parámetros:</b> c = 2, 3 y 4 ventanillas · T = 480 min (8:00 a 16:00) · N = 30 réplicas por escenario.</p>
+
+<h3>Reglas de interacción (en tres grupos)</h3>
+<table>
+<tr><th style="width:14%">Grupo</th><th>Reglas</th></tr>
+<tr><td>Llegadas</td><td><b>R1</b> Llegadas exponenciales con media 2,5 min. <b>R2</b> La llegada acumula los tiempos; después de 480 min nadie entra (pero se atiende a quienes ya están en la fila).</td></tr>
+<tr><td>Atención</td><td><b>R3</b> Atiende la primera ventanilla que quede libre. <b>R4</b> Revisión triangular (1, 2, 4) min. <b>R5</b> Observado si R &lt; p del día: sale sin registrarse. <b>R6</b> Admitido: registro Erlang (k = 3, θ = 1).</td></tr>
+<tr><td>Resultados</td><td><b>R7</b> Fin = inicio + revisión (+ registro). <b>R8</b> Espera = inicio de la atención − llegada. <b>R9</b> Al cierre: espera media y máxima, cola y utilización.</td></tr>
+</table>
+</section>
+
+<section>
+<p class="eyebrow">Diapositivas 11 y 12</p>
+<h2>4. Descripción formal</h2>
+<span class="who">Dilan · 2 min</span>
+
+<h3>Generador de números pseudoaleatorios</h3>
+<p class="formula">X<sub>n+1</sub> = (1 664 525 · X<sub>n</sub> + 1 013 904 223) mod 2<sup>32</sup>,&nbsp;&nbsp; R = X<sub>n+1</sub> / 2<sup>32</sup></p>
+<p>a = 1 + 4 · 416 131 y c es impar (primo relativo a 2<sup>32</sup>): se cumplen las condiciones de <b>periodo máximo</b>.</p>
+
+<h3>Variables de entrada</h3>
+<table>
+<tr><th style="width:22%">Variable</th><th style="width:22%">Distribución</th><th style="width:20%">Método</th><th>Ecuación</th></tr>
+<tr><td>TEL · entre llegadas</td><td>Exponencial (2,5 min)</td><td>Transformada inversa</td><td>TEL = −2,5 · ln(1 − R)</td></tr>
+<tr><td>TR · revisión</td><td>Triangular (1, 2, 4)</td><td>Transformada inversa</td><td>1 + √(3R) si R &lt; 1/3<br>4 − √(6(1 − R)) si no</td></tr>
+<tr><td>TRG · registro</td><td>Erlang (k = 3, θ = 1)</td><td>Método de Erlang</td><td>TRG = −ln(R<sub>1</sub> · R<sub>2</sub> · R<sub>3</sub>)</td></tr>
+<tr><td>p · proporción observada</td><td>Beta (2, 8), una vez por día</td><td>Cociente de Erlang</td><td>p = G<sub>2</sub> / (G<sub>2</sub> + G<sub>8</sub>)</td></tr>
+</table>
+
+<h3>Ecuaciones del modelo</h3>
+<table>
+<tr><th style="width:22%">Tipo</th><th>Ecuaciones</th></tr>
+<tr><td>Variables internas</td><td>TLL(i) = TLL(i−1) + TEL(i) <span class="muted">· la llegada acumula los tiempos</span><br>
+TS(i) = TR(i) + TRG(i) · [1 − OBS(i)] <span class="muted">· el registro solo si es admitido</span><br>
+IA(i) = máx{ TLL(i), mín Libre(j) } <span class="muted">· empieza cuando llega o cuando se libera una ventanilla</span><br>
+FA(i) = IA(i) + TS(i)</td></tr>
+<tr><td>Variable de estado</td><td>TE(i) = IA(i) − TLL(i) <span class="muted">· la espera de cada usuario</span></td></tr>
+<tr><td>Salidas</td><td>W<sub>q</sub> = Σ TE(i) / n <span class="muted">· espera media</span><br>
+L<sub>q</sub> = Σ TE(i) / T<sub>cierre</sub> <span class="muted">· longitud media de la cola</span><br>
+U = Σ TS(i) / (c · T<sub>cierre</sub>) <span class="muted">· utilización</span><br>además: espera máxima, número de admitidos y de observados</td></tr>
+</table>
+
+<div class="keep">
+<p class="eyebrow" style="margin-top:14pt">Diapositivas 13 a 16</p>
+<h2>5. Software, resultados y gráficos</h2>
+<span class="who">Luis · 2½ min</span>
+<ul>
+<li><b>Estructura:</b> Python con los elementos de construcción de ProModel; cada elemento es un módulo (locaciones, entidades, arribos, proceso). El código se explica en las secciones 8 y 9.</li>
+<li><b>Motor:</b> SimPy, un motor de eventos discretos. Los números aleatorios salen de nuestro generador, no de <code>random</code> ni de <code>numpy.random</code>.</li>
+<li><b>Mismas semillas</b> (1000 + 7·r) en todos los escenarios: los tres reciben exactamente los mismos usuarios, así que la diferencia se debe solo al número de ventanillas.</li>
+<li><b>Interfaz gráfica:</b> opciones a la izquierda y botón Correr (F10); la animación muestra la fila (cuadros azules) y las ventanillas (verde libre, rojo ocupada); pestañas Modelo, Output Viewer, Escenarios y Pruebas.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h3 style="margin-top:0">Resultados (30 réplicas por escenario, ~195 usuarios por día: 163 admitidos y 32 observados)</h3>
+<table>
+<tr><th style="width:28%">Indicador</th><th>2 ventanillas</th><th>3 ventanillas</th><th>4 ventanillas</th></tr>
+<tr><td>Espera media (IC 95 %)</td><td>17,8 min (± 7,1)</td><td><b>1,2 min (± 0,3)</b></td><td>0,2 min (± 0,1)</td></tr>
+<tr><td>Espera máxima</td><td>40,3 min</td><td>8,7 min</td><td>4,5 min</td></tr>
+<tr><td>Cola media</td><td>6,9 personas</td><td>0,5 personas</td><td>0,1 personas</td></tr>
+<tr><td>Utilización</td><td>92,3 %</td><td><b>65,1 %</b></td><td>48,9 %</td></tr>
+<tr><td>Se va el último usuario</td><td>16:32</td><td>16:05</td><td>16:04</td></tr>
+</table>
+<p><b>Lectura de los gráficos:</b> de 2 a 3 ventanillas la espera cae de golpe; de 3 a 4 casi no cambia, mientras la utilización sigue bajando. Las barras de error son el intervalo de confianza del 95 % (t de Student). Con 2 ventanillas el intervalo es ancho porque el sistema está casi saturado y la espera depende mucho de la demanda de cada día.</p>
+
+<p class="eyebrow" style="margin-top:14pt">Diapositivas 17 y 18</p>
+<h2>6. Pruebas</h2>
+
+<span class="who">Reuz · validación con la teoría de colas · 45 s</span>
+<p>Se compara el modelo con fórmulas exactas usando el <b>error relativo</b> = |Teórico − Modelo| / Teórico × 100. Se acepta si es menor al 10 %.</p>
+<div class="grid2">
+<table>
+<tr><th colspan="4">Prensa M/M/1 · e(5), e(4), 100 días</th></tr>
+<tr><td><b>Indicador</b></td><td><b>Teórico</b></td><td><b>Modelo</b></td><td><b>Error</b></td></tr>
+<tr><td>Cola media L<sub>q</sub></td><td>3,20</td><td>3,30</td><td>3,0 %</td></tr>
+<tr><td>Espera W<sub>q</sub> (min)</td><td>16,00</td><td>16,45</td><td>2,8 %</td></tr>
+<tr><td>Utilización</td><td>80,0 %</td><td>80,9 %</td><td>1,1 %</td></tr>
+</table>
+<table>
+<tr><th colspan="4">Ventanilla M/M/3 · Erlang C, 100 jornadas</th></tr>
+<tr><td><b>Indicador</b></td><td><b>Teórico</b></td><td><b>Modelo</b></td><td><b>Error</b></td></tr>
+<tr><td>Espera W<sub>q</sub> (min)</td><td>6,47</td><td>5,98</td><td>7,7 %</td></tr>
+<tr><td>Cola media L<sub>q</sub></td><td>2,59</td><td>2,35</td><td>9,2 %</td></tr>
+<tr><td>Utilización</td><td>80,0 %</td><td>78,3 %</td><td>2,1 %</td></tr>
+</table>
+</div>
+<p>Los 6 indicadores dan menos del 10 %: <b>el modelo se acepta</b>.</p>
+
+<span class="who">Chema · comparación con el sistema real · 45 s</span>
+<ol>
+<li>Observar la ventanilla al menos 5 jornadas y anotar llegada, inicio, fin y resultado de cada usuario.</li>
+<li>Calcular usuarios por día, espera, atención, % de observados y tiempo entre llegadas.</li>
+<li>Comparar con el promedio de 30 réplicas mediante el error relativo.</li>
+<li>Aceptar si el error es menor al 10 %; si no, ajustar los parámetros.</li>
+</ol>
+<p><b>Importante:</b> el ejemplo de la diapositiva usa <b>datos de prueba ficticios</b>, no observaciones reales. La espera falla porque esos datos incluyen refrigerios y horas pico que el modelo no representa. La comparación real queda pendiente de la observación de campo.</p>
+
+<div class="keep">
+<p class="eyebrow" style="margin-top:14pt">Diapositivas 19 y 20</p>
+<h2>7. Conclusiones y recomendaciones</h2>
+<span class="who">Chema · ½ min</span>
+<div class="grid2">
+<div><b>Conclusiones</b>
+<ul>
+<li>El modelo se construyó siguiendo la metodología, en Python con la estructura de ProModel y SimPy.</li>
+<li>Las cuatro variables aleatorias se generan con métodos propios.</li>
+<li>La validación dio errores de 1,1 % a 9,2 %: el modelo se acepta.</li>
+<li>Con 3 funcionarios la espera baja de 17,8 a 1,2 min; un cuarto no se justifica.</li>
+</ul></div>
+<div><b>Recomendaciones</b>
+<ul>
+<li>Recolectar datos reales al menos cinco jornadas y completar la prueba con el sistema real.</li>
+<li>Asignar tres funcionarios, una vez confirmados los parámetros.</li>
+<li>Ampliar el modelo con refrigerios, llegadas por hora y atención preferencial.</li>
+<li>Validar con varias réplicas: con 80 % de utilización, una sola corrida depende de la semilla.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section>
+<p class="eyebrow" style="margin-top:16pt">Para todos</p>
+<h2>8. Cómo está hecho el código</h2>
+<p>El programa sigue los mismos elementos de construcción de ProModel. Cada elemento es un archivo de Python:</p>
+<table>
+<tr><th style="width:22%">Archivo</th><th style="width:26%">Equivale en ProModel a</th><th>Qué hace</th></tr>
+<tr><td><code>generadores.py</code></td><td>Streams y distribuciones</td><td><b>Genera los números R y las variables aleatorias</b> (sección 9).</td></tr>
+<tr><td><code>locaciones.py</code></td><td>Locaciones</td><td>Define la Fila (capacidad infinita) y la Ventanilla (c unidades).</td></tr>
+<tr><td><code>entidades.py</code></td><td>Entidades</td><td>El Usuario y sus atributos: llegada, inicio, fin, observado, ventanilla.</td></tr>
+<tr><td><code>arribos.py</code></td><td>Arribos</td><td>Llega 1 usuario a la Fila cada e(2,5) min y se le asignan sus tiempos.</td></tr>
+<tr><td><code>proceso.py</code></td><td>Proceso y enrutamiento</td><td>Fila → primera ventanilla libre → WAIT revisión → WAIT registro (si es admitido) → EXIT.</td></tr>
+<tr><td><code>simulacion.py</code></td><td>Opciones de simulación y Correr</td><td>El motor con SimPy: 480 min de arribos, 30 réplicas, semilla 1000 + 7·r.</td></tr>
+<tr><td><code>reportes.py</code></td><td>Output Viewer</td><td>Calcula los indicadores y los muestra en consola y en Excel.</td></tr>
+<tr><td><code>main.py</code></td><td>—</td><td>Corre los escenarios c = 2, 3 y 4 y genera los gráficos.</td></tr>
+<tr><td><code>interfaz.py</code>, <code>animacion.py</code></td><td>Ventana de ProModel y Layout</td><td>Interfaz gráfica y animación de la jornada.</td></tr>
+<tr><td><code>validacion.py</code>, <code>comparacion_real.py</code></td><td>—</td><td>Pruebas con la teoría de colas y con datos de campo.</td></tr>
+</table>
+
+<h3>Qué pasa en una réplica (un día simulado)</h3>
+<div class="flow">
+<div>Semilla<small>Congruencial(1000 + 7·r)</small></div>
+<div>Inicio del día<small>p = Beta(2, 8)</small></div>
+<div>Llega un usuario<small>se generan revisión, ¿observado? y registro</small></div>
+<div>Fila FIFO<small>espera una ventanilla libre</small></div>
+<div>Ventanilla<small>WAIT revisión y registro</small></div>
+<div>EXIT<small>se guarda su espera</small></div>
+</div>
+<p>Después de cada llegada se genera el tiempo hasta la siguiente con la exponencial. Si la próxima llegada cae después de los 480 minutos, ya no entra nadie, pero se termina de atender a los que están en la fila.</p>
+
+<p class="file">simulacion.py · motor de arribos (líneas 72–86)</p>
+<pre>while n &lt; arribo.ocurrencias:
+    ent = Entidad(contador[0], arribo.entidad, env.now)    <span class="c"># llega un usuario</span>
+    arribo.logica(ent, modelo)                             <span class="c"># se le asignan sus tiempos</span>
+    env.process(_recorrer(env, modelo, ent, arribo.locacion))  <span class="c"># entra a la fila</span>
+    dt = arribo.frecuencia.muestra(modelo.gen)             <span class="c"># TEL: exponencial</span>
+    if env.now + dt &gt;= t_fin_arribos:                      <span class="c"># nadie entra después de 480 min</span>
+        return
+    yield env.timeout(dt)                                  <span class="c"># espera hasta la siguiente llegada</span></pre>
+
+<p class="file">proceso.py · operación en la ventanilla (líneas 62–80)</p>
+<pre>def operacion_ventanilla(env, usuario, modelo):
+    usuario.t_inicio = env.now                       <span class="c"># IA: empieza la atención</span>
+    yield env.timeout(usuario.t_revision)            <span class="c"># WAIT revisión  T(1,2,4)</span>
+    if not usuario.observado:                        <span class="c"># IF admitido THEN</span>
+        yield env.timeout(usuario.t_registro)        <span class="c">#   WAIT registro  ER(3,1)</span>
+    <span class="c"># si queda observado, sale sin registrarse</span></pre>
+<p class="muted"><code>env.timeout(t)</code> es el WAIT de ProModel: SimPy hace avanzar el reloj t minutos para esa entidad mientras las demás siguen moviéndose.</p>
+</section>
+
+<section>
+<p class="eyebrow">Para todos</p>
+<h2>9. Dónde están las variables aleatorias</h2>
+<p>Se <b>programan</b> en <code>generadores.py</code> y se <b>usan</b> en <code>arribos.py</code> y <code>simulacion.py</code>. No se usa <code>random</code> ni <code>numpy.random</code>.</p>
+
+<h3>a) Se programan en generadores.py</h3>
+<p class="file">generadores.py · congruencial lineal mixto (líneas 17–46)</p>
+<pre>class Congruencial:
+    def __init__(self, semilla, g=32, k=416131, c=1013904223):
+        self.m = 2 ** g                 <span class="c"># m = 2^32</span>
+        self.a = 1 + 4 * k              <span class="c"># a = 1 664 525</span>
+        self.c = c                      <span class="c"># impar → primo relativo a m</span>
+        self.x = semilla % self.m       <span class="c"># X0 = semilla</span>
+
+    def r(self):                        <span class="c"># devuelve R uniforme en (0, 1)</span>
+        while True:
+            self.x = (self.a * self.x + self.c) % self.m
+            u = self.x / self.m
+            if u &gt; 0:                   <span class="c"># se descarta 0 para que ln(R) exista</span>
+                return u</pre>
+
+<p class="file">generadores.py · las cuatro distribuciones (líneas 50–88)</p>
+<pre>def exponencial(media, gen):            <span class="c"># transformada inversa</span>
+    return -media * math.log(1 - gen.r())
+
+def triangular(a, m, b, gen):           <span class="c"># transformada inversa, dos tramos</span>
+    r = gen.r()
+    if r &lt; (m - a) / (b - a):
+        return a + math.sqrt(r * (b - a) * (m - a))
+    return b - math.sqrt((1 - r) * (b - a) * (b - m))
+
+def erlang(k, theta, gen):              <span class="c"># método del producto</span>
+    prod = 1.0
+    for _ in range(k):
+        prod *= gen.r()                 <span class="c"># R1 · R2 · … · Rk</span>
+    return -theta * math.log(prod)
+
+def beta(a, b, gen):                    <span class="c"># cociente de dos Erlang</span>
+    ga, gb = erlang(a, 1.0, gen), erlang(b, 1.0, gen)
+    return ga / (ga + gb)</pre>
+<p class="muted">Al final del archivo (líneas 111–128), las funciones <code>E()</code>, <code>T()</code>, <code>ER()</code> y <code>B()</code> permiten escribir las distribuciones como en ProModel, por ejemplo <code>T(1, 2, 4)</code>.</p>
+</section>
+
+<section>
+<h3 style="margin-top:0">b) Se usan en el modelo</h3>
+<table>
+<tr><th style="width:24%">Variable</th><th style="width:20%">Distribución</th><th style="width:27%">Dónde se define</th><th>Cuándo se genera</th></tr>
+<tr><td>TEL · entre llegadas</td><td>Exponencial (2,5)</td><td><code>arribos.py</code> línea 94: <code>E(media_llegadas)</code></td><td><code>simulacion.py</code> línea 84, después de cada llegada</td></tr>
+<tr><td>TR · revisión</td><td>Triangular (1, 2, 4)</td><td><code>arribos.py</code> línea 57</td><td><code>arribos.py</code> línea 72, al llegar el usuario</td></tr>
+<tr><td>OBS · ¿observado?</td><td>R &lt; p</td><td>—</td><td><code>arribos.py</code> línea 73, al llegar el usuario</td></tr>
+<tr><td>TRG · registro</td><td>Erlang (k = 3, θ = 1)</td><td><code>arribos.py</code> línea 58</td><td><code>arribos.py</code> línea 74, solo si es admitido</td></tr>
+<tr><td>p · proporción observada</td><td>Beta (2, 8)</td><td><code>simulacion.py</code> línea 171</td><td>Una vez por día, al empezar la réplica</td></tr>
+<tr><td>Semilla del generador</td><td>—</td><td><code>simulacion.py</code> línea 123</td><td>Al empezar cada réplica: 1000 + 7·r</td></tr>
+</table>
+
+<p class="file">arribos.py · parámetros y lógica de arribo (líneas 56–74)</p>
+<pre>MEDIA_LLEGADAS = 2.5          <span class="c"># min, e(2.5): 24 usuarios por hora</span>
+REVISION = T(1, 2, 4)         <span class="c"># min, revisión de requisitos</span>
+REGISTRO = ER(3, 1.0)         <span class="c"># min, registro (k = 3, θ = 1, media 3 min)</span>
+
+def logica_arribo_usuario(usuario, modelo, revision=REVISION, registro=REGISTRO):
+    gen = modelo.gen
+    usuario.t_revision = revision.muestra(gen)                        <span class="c"># TR</span>
+    usuario.observado = gen.r() &lt; modelo.variables["p_observado"]    <span class="c"># OBS</span>
+    usuario.t_registro = 0.0 if usuario.observado else registro.muestra(gen)  <span class="c"># TRG</span></pre>
+
+<p class="file">simulacion.py · proporción diaria de observados (línea 171)</p>
+<pre>modelo.variables["p_observado"] = B(beta_a, beta_b).muestra(modelo.gen)   <span class="c"># p = Beta(2, 8)</span></pre>
+
+<div class="box">
+<b class="t">¿Por qué los tiempos se generan al llegar y no al atender?</b>
+<p>Porque así cada usuario consume los números R siempre en el mismo orden (revisión, ¿observado?, registro), sin importar cuántas ventanillas haya. Con la misma semilla, el usuario 50 tiene los mismos tiempos con 2, 3 o 4 ventanillas. Esto se llama <b>números aleatorios comunes</b> y hace que la comparación entre escenarios sea justa.</p>
+</div>
+
+<div class="box">
+<b class="t">Respuesta corta si preguntan «¿dónde están las variables aleatorias?»</b>
+<p>«Están en el módulo de generadores. Ahí programamos el congruencial lineal mixto y, a partir de él, la exponencial y la triangular por transformada inversa, y la Erlang y la beta por el método del producto. El módulo de arribos las usa para darle a cada usuario su hora de llegada y sus tiempos de atención, y la beta se genera una vez al inicio de cada día.»</p>
+</div>
+</section>
+
+<section class="page">
+<p class="eyebrow">Para todos</p>
+<h2>10. Preguntas que podría hacer el docente</h2>
+
+<p class="q"><b>¿Por qué el sistema es M/G/c y no M/M/c?</b><br>Porque el servicio no es exponencial: es la revisión triangular más, si el memorial es admitido, el registro Erlang. Esa suma tiene una distribución general (G).</p>
+<p class="q"><b>¿Por qué usaron la triangular para la revisión?</b><br>Porque todavía no hay datos de campo. La triangular es la primera aproximación cuando solo se conoce el mínimo (1 min), el valor más probable (2 min) y el máximo (4 min).</p>
+<p class="q"><b>¿Por qué la Erlang no se genera por transformada inversa?</b><br>Porque su función acumulada no tiene una inversa sencilla. Por eso se usa el método del producto: la Erlang es la suma de k exponenciales, y −θ·ln(R<sub>1</sub>·…·R<sub>k</sub>) es exactamente esa suma.</p>
+<p class="q"><b>¿Por qué la beta se genera una sola vez por día?</b><br>Porque representa la proporción de memoriales observados de esa jornada, que cambia de un día a otro. Con Beta(2, 8) la media es 2/(2+8) = 20 %.</p>
+<p class="q"><b>¿Cómo saben que el generador es bueno?</b><br>Los parámetros cumplen las condiciones de periodo máximo de Banks et al. (2010): m = 2<sup>32</sup>, a = 1 + 4k y c impar, así que el periodo es 2<sup>32</sup> ≈ 4 300 millones de números.</p>
+<p class="q"><b>¿Por qué 30 réplicas?</b><br>Para que el promedio sea estable y se pueda calcular el intervalo de confianza del 95 % con la t de Student.</p>
+<p class="q"><b>¿Por qué no usaron ProModel?</b><br>Programamos en Python siguiendo la misma estructura de ProModel (locaciones, entidades, arribos, proceso). Así controlamos y mostramos nuestros propios generadores, que son parte de la materia.</p>
+<p class="q"><b>¿Qué es SimPy?</b><br>Una librería de Python para simulación de eventos discretos. Maneja el reloj y las colas; los números aleatorios no salen de SimPy sino de nuestro generador.</p>
+<p class="q"><b>¿Qué significa utilización 65 %?</b><br>Que en promedio cada funcionario pasa el 65 % de la jornada atendiendo. Se calcula como el tiempo total de servicio dividido entre c por la duración de la jornada.</p>
+<p class="q"><b>¿Por qué la espera de la prueba M/M/3 tiene 7,7 % de error y no menos?</b><br>Porque con 80 % de utilización la espera varía mucho entre corridas. Sigue estando bajo el 10 %, y con más réplicas el error baja; por eso una recomendación es validar siempre con varias réplicas.</p>
+<p class="q"><b>¿Los resultados son reales?</b><br>No del todo: los parámetros son supuestos razonables y la observación de campo está pendiente. El programa ya tiene el procedimiento para compararlo con datos reales cuando se recolecten.</p>
+<p class="q"><b>¿Qué cambiaría si se agregan los refrigerios o las horas pico?</b><br>La espera real sería mayor en ciertos momentos del día. Es una de las ampliaciones recomendadas del modelo.</p>
+</section>
+
+</body>
+</html>

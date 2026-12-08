@@ -22,6 +22,7 @@ Tiempo por persona: Chema ~2¼ min · Reuz ~2¼ min · Waldo ~2 min · Dilan ~2 
 | Archivo | Para qué sirve |
 |---|---|
 | `Presentacion_Simulacion_Ventanilla_TDJ.pdf` | Las 21 diapositivas en PDF (16:9), para proyectar o imprimir |
+| `Guia_de_estudio.pdf` | Guía de estudio para el grupo (A4, 11 páginas): resumen de cada sección con sus números clave, explicación del código, dónde están las variables aleatorias y preguntas probables. Su fuente es `fuente/guia_estudio.html` |
 | `presentacion.html` | La misma presentación como página web; se abre con doble clic en el navegador (necesita la carpeta `img/` al lado) |
 | `fuente/` | Archivos fuente de cada diapositiva (`slides/*.html`), estilos (`deck.css`) e índice (`deck.json`). Las notas del orador con el guion de cada presentador están en la etiqueta `<aside>` de cada diapositiva |
 | `img/` | Escudo, captura de la interfaz y gráficos usados en las diapositivas |

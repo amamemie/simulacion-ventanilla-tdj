@@ -28,5 +28,3 @@ Tiempo por persona: Chema ~2¼ min · Reuz ~2¼ min · Waldo ~2 min · Dilan ~2 
 | `generar.py` | Regenera `presentacion.html` desde `fuente/` (el comando para el PDF está en su encabezado) |
 
 La versión editable en línea, con modo presentación, notas del orador y exportación a PowerPoint, está en Claude: <https://claude.ai/artifact/2vKiB7bBYUg77vxpwpbj99> (privada: hay que compartirla desde su menú Share para que otros la abran).
-
-Pendiente: completar en la portada los nombres de los integrantes 3, 4 y 5.
